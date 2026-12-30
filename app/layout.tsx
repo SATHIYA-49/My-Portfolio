@@ -73,6 +73,9 @@ export const metadata: Metadata = {
     description,
     images: [socialImage],
   },
+  verification: {
+    google: "RMwxwmG0bhISB77wNZYqyIjaQZPqvgZACfHYfI7IyNE",
+  },
   robots: { index: true, follow: true },
 };
 
