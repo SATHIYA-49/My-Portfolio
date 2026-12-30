@@ -9,6 +9,7 @@ import PipelineShowcase from "@/components/PipelineShowcase";
 import AnimatedName from "@/components/AnimatedName";
 import { PopReveal, Reveal } from "@/components/motion";
 import { education, experience, links, projects, skills } from "@/lib/data";
+import type { TimelineEntry } from "@/lib/data";
 
 const has = (path: string) => existsSync(join(process.cwd(), "public", path));
 const out = { target: "_blank", rel: "noopener noreferrer" };
@@ -31,16 +32,17 @@ function Section({ id, title, soft, children }: { id: string; title: string; sof
   );
 }
 
-function Timeline({ items }: { items: string[][] }) {
+function Timeline({ items }: { items: TimelineEntry[] }) {
   return (
     <div className="relative py-2">
       <span aria-hidden="true" className="absolute bottom-0 left-[3px] top-0 w-px bg-foreground/70" />
       <ol className="space-y-9">
-        {items.map(([when, title, text], index) => {
-          const year = when.match(/\b\d{4}\b/g)?.join(" – ") ?? when;
+        {items.map((item, index) => {
+          const years = [...new Set(item.date.match(/\b\d{4}\b/g) ?? [])];
+          const year = years.join(" – ") || item.date;
 
           return (
-            <li key={title} className="relative pl-8">
+            <li key={item.title} className="relative pl-8">
               <span
                 aria-hidden="true"
                 className="absolute left-[3px] top-2 h-2 w-2 -translate-x-1/2 rounded-full bg-foreground"
@@ -48,9 +50,32 @@ function Timeline({ items }: { items: string[][] }) {
               <Reveal delay={index * 0.12}>
                 <>
                   <p className="font-bold leading-tight text-foreground">{year}</p>
-                  <h3 className="mt-2 text-xl">{title}</h3>
-                  {when !== year && <p className="mt-1 text-sm text-muted">{when}</p>}
-                  <p className="mt-2 max-w-3xl text-muted">{text}</p>
+                  <h3 className="mt-2 text-xl">{item.title}</h3>
+                  {(item.organization || item.location) && (
+                    <p className="mt-1 text-sm text-muted">
+                      {item.organization}
+                      {item.organization && item.location && " · "}
+                      {item.location}
+                    </p>
+                  )}
+                  {item.date !== year && <p className="mt-1 text-sm text-muted">{item.date}</p>}
+                  <p className="mt-2 max-w-3xl text-muted">{item.description}</p>
+                  {item.responsibilities && (
+                    <div className="mt-4">
+                      <p className="text-sm font-semibold text-foreground">Key responsibilities</p>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
+                        {item.responsibilities.map((responsibility) => (
+                          <li key={responsibility}>{responsibility}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {item.skills && (
+                    <p className="mt-3 text-sm text-muted">
+                      <span className="font-semibold text-foreground">Skills:</span>{" "}
+                      {item.skills.join(", ")}
+                    </p>
+                  )}
                 </>
               </Reveal>
             </li>
@@ -226,7 +251,15 @@ export default function Page() {
         </Section>
 
         <Section id="certifications" title="Certification">
-          <Timeline items={[["July 2026", "Data Analytics internship completion", "Imaggar Technologies"]]} />
+          <Timeline
+            items={[
+              {
+                date: "July 2026",
+                title: "Data Analytics internship completion",
+                description: "Imaggar Technologies",
+              },
+            ]}
+          />
           {has("certificate.pdf") && (
             <a href="/certificate.pdf" {...out} className="btn mt-6">
               <FileCheck size={17} aria-hidden="true" /> View certificate
