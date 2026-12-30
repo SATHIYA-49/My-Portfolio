@@ -7,7 +7,7 @@
   --color-foreground: #27311e;
   --color-muted: #526044;
   --color-accent: #89a853;
-  --color-accent-ink: #6a8a31;
+  --color-accent-ink: #4d6427;
   --color-soft-accent: #e3ebd8;
   --color-line: #e3ebd8;
   --font-display: "Bricolage Grotesque Variable", sans-serif;
@@ -44,7 +44,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-ink);
   outline-offset: 4px;
 }
 
