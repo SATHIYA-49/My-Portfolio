@@ -31,7 +31,7 @@ export default function AnimatedName() {
           </span>
         ))}
         <span
-          className="hero-name__letter text-accent"
+          className="hero-name__letter text-accent-ink"
           style={{ animationDelay: `${lineStagger + (firstName.length + lastName.length) * letterStagger}ms` }}
         >
           .

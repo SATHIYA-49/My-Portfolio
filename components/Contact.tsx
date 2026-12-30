@@ -7,7 +7,7 @@ import type { FormEvent } from "react";
 import { links } from "@/lib/data";
 
 const field =
-  "mt-2 w-full rounded-2xl border border-accent-ink/15 bg-white/40 px-4 py-3 font-normal text-foreground placeholder:text-muted/60 shadow-sm shadow-accent-ink/5 transition duration-200 focus:border-accent-ink focus:bg-white/65 focus:ring-4 focus:ring-accent/15 focus:outline-none";
+  "mt-2 w-full rounded-2xl border border-accent-ink/15 bg-white/40 px-4 py-3 font-normal text-foreground placeholder:text-muted shadow-sm shadow-accent-ink/5 transition duration-200 focus:border-accent-ink focus:bg-white/65 focus:ring-4 focus:ring-accent/15 focus:outline-none";
 
 export default function Contact() {
   const [note, setNote] = useState("");

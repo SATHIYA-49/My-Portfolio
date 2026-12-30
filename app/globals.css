@@ -171,11 +171,11 @@ textarea {
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-background px-5 py-2.5 font-semibold text-foreground transition duration-200 hover:-translate-y-0.5 hover:border-accent-ink/60 hover:bg-soft-accent;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-accent-ink bg-background px-5 py-2.5 font-semibold text-foreground transition duration-200 hover:-translate-y-0.5 hover:border-accent-ink hover:bg-soft-accent;
 }
 
 @utility btn-primary {
-  @apply border-accent bg-accent text-foreground hover:border-accent-ink hover:bg-accent-ink;
+  @apply border-accent bg-accent text-foreground hover:border-accent-ink hover:bg-accent-ink hover:text-background;
 }
 
 .glass-panel,
@@ -201,13 +201,13 @@ textarea {
 
 .contact-form input,
 .contact-form textarea {
-  border-color: rgb(106 138 49 / 18%);
+  border-color: #6a8a31;
   background-color: rgb(255 255 255 / 38%);
 }
 
 .contact-form input:hover,
 .contact-form textarea:hover {
-  border-color: rgb(106 138 49 / 34%);
+  border-color: #4d6427;
 }
 
 .contact-form input:focus,
