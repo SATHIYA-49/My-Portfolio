@@ -1,4 +1,4 @@
 const configuredSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-actual-project.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sathiya-green.vercel.app";
 
-export const siteUrl = new URL(new URL(configuredSiteUrl).origin);
+export const siteUrl = new URL(configuredSiteUrl);
