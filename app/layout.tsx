@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/bricolage-grotesque";
@@ -11,10 +10,10 @@ import { siteUrl } from "@/lib/site";
 
 const name = "Sathiya Vasudevan";
 
-const title = `${name} | Data Science & Python Developer Portfolio`;
+const title = `${name} | Data Science Student, Data Analyst & Python Developer`;
 
 const description =
-  "Explore Sathiya Vasudevan's professional portfolio featuring Data Science, Python, SQL, Power BI, Business Intelligence, Machine Learning, NLP and software development projects.";
+  "Explore Sathiya Vasudevan's portfolio featuring Python, SQL, Data Analytics, Data Visualization, Machine Learning and software development projects.";
 
 const socialImage = {
   url: "/opengraph-image",
@@ -72,16 +71,21 @@ export const metadata: Metadata = {
   keywords: [
     "Sathiya Vasudevan",
     "Sathiya Vasudevan Portfolio",
-    "Data Science Portfolio",
+    "Sathiya Vasudevan Data Science",
+    "Data Analyst Portfolio",
+    "Data Science Student",
     "Python Developer",
-    "Data Analyst",
-    "Business Intelligence",
-    "Power BI",
     "SQL Developer",
+    "Data Analytics",
+    "Data Visualization",
+    "Power BI",
+    "Business Intelligence",
     "Machine Learning",
-    "NLP Projects",
-    "Tamil Nadu",
-    "India",
+    "Natural Language Processing",
+    "Excel Data Analysis",
+    "PMIST Data Science",
+    "Data Analyst Thanjavur",
+    "Tech Vaseegrah Internship",
   ],
 
   openGraph: {
