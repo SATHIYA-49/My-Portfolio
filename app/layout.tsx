@@ -23,7 +23,6 @@ const socialImage = {
 };
 
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
   "@id": `${siteUrl.href}#person`,
   name,
@@ -46,6 +45,13 @@ const personSchema = {
     "TypeScript",
   ],
   sameAs: [links.github, links.linkedin],
+};
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  dateModified: "2026-12-31T00:00:00.000Z",
+  mainEntity: personSchema,
 };
 
 export const metadata: Metadata = {
@@ -144,7 +150,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(profilePageSchema).replace(/</g, "\\u003c"),
           }}
         />
 
