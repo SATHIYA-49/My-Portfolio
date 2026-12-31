@@ -5,10 +5,8 @@ const lineStagger = 90;
 
 export default function AnimatedName() {
   return (
-    <h1
-      aria-label="Sathiya Vasudevan."
-      className="hero-name__text text-[clamp(3.4rem,8vw,6.8rem)] leading-[0.92]"
-    >
+    <h1 className="hero-name__text text-[clamp(3.4rem,8vw,6.8rem)] leading-[0.92]">
+      <span className="sr-only">Sathiya Vasudevan.</span>
       <span aria-hidden="true" className="hero-name__line">
         {Array.from(firstName, (letter, index) => (
           <span
