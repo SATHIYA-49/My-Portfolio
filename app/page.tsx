@@ -179,6 +179,7 @@ export default function Page() {
             <div className="max-w-3xl space-y-4 text-muted">
               <p>I am a final-year M.Sc. Data Science student at PMIST, Thanjavur, after completing my B.Sc. in Data Science.</p>
               <p>I enjoy turning messy information into something a person can act on: cleaning it, exploring it and showing it clearly. In 2026 I practised this as a Data Analytics Intern at Imaggar Technologies.</p>
+              <p>My projects include a customer review analysis platform and tamil-names, a Python package published on PyPI.</p>
               <p>I am early in my career and learning steadily, with a growing interest in business intelligence, machine learning and backend development.</p>
             </div>
           </div>
@@ -231,7 +232,17 @@ export default function Page() {
                       {project.details.map(([label, detail]) => (
                         <div key={label}>
                           <dt className="text-sm font-semibold text-accent-ink">{label}</dt>
-                          <dd className="mt-1 text-sm text-muted">{detail}</dd>
+                          <dd className="mt-1 break-words text-sm text-muted">
+                            {detail.startsWith("github.com/") ? (
+                              <a
+                                href={`https://${detail}`}
+                                {...out}
+                                className="break-all underline decoration-accent/60 underline-offset-4 hover:text-accent-ink"
+                              >
+                                {detail}
+                              </a>
+                            ) : detail}
+                          </dd>
                         </div>
                       ))}
                     </dl>
@@ -289,7 +300,7 @@ export default function Page() {
       </main>
       <footer className="site-content border-t border-line py-8">
         <div className="wrap flex flex-col justify-between gap-5 text-sm text-muted sm:flex-row sm:items-center">
-          <p>© 2026 Sathiya Vasudevan · M.Sc. Data Science</p>
+          <p>© 2027 Sathiya Vasudevan · M.Sc. Data Science</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <a href="#about" className="transition hover:text-accent-ink">About</a>
             <a href="#projects" className="transition hover:text-accent-ink">Projects</a>
